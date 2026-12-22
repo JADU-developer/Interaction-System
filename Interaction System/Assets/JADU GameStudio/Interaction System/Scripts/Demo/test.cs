@@ -5,15 +5,17 @@ public class test : MonoBehaviour, IInteractable
     [SerializeField] private Material HighlightMaterial;
     private MeshRenderer _renderer;
     private Material _originalMaterial;
+    private Rigidbody rb;
 
     void Awake()
     {
         _renderer = GetComponent<MeshRenderer>();
+        rb = GetComponent<Rigidbody>();
         _originalMaterial = _renderer.material;
     }
     public string GetInteractionText()
     {
-        return $"Interact {gameObject.name}";
+        return $"interact {gameObject.name}";
     }
 
     public void HoldInteract(Transform player , float HoldTime)
@@ -23,7 +25,7 @@ public class test : MonoBehaviour, IInteractable
 
     public void Interact(Transform player)
     {
-        Debug.Log($"interacted : {gameObject.name}");
+        Debug.Log($"Pick up : {gameObject.name}");
     }
 
     public void LookStart()
@@ -40,5 +42,10 @@ public class test : MonoBehaviour, IInteractable
     public void AltInteract(Transform player)
     {
         Debug.Log($"Alt Interact {gameObject.name}");
+    }
+
+        public void HoldInteractEnd(Transform player)
+    {
+        
     }
 }

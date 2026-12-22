@@ -4,9 +4,9 @@ using UnityEngine;
 public class InteractionSystem : MonoBehaviour
 {
     [SerializeField] private Transform _PlayerCam;
-    [SerializeField , Range(0f , 10f)] private float _interactionDistance = 3f;
+    [SerializeField, Range(0f, 10f)] private float _interactionDistance = 3f;
     [SerializeField] private LayerMask _interactionLayer;
-    [SerializeField , Range(0f , 1f)] private float _holdInteractStartThreshold = 0.2f;
+    [SerializeField, Range(0f, 1f)] private float _holdInteractStartThreshold = 0.2f;
     private float _currentHoldInteractTime = 0;
 
     private InteractionSystemActionMap _inputActions;
@@ -56,6 +56,7 @@ public class InteractionSystem : MonoBehaviour
         else if (_inputActions.Player.Interact.WasReleasedThisFrame())
         {
             _currentHoldInteractTime = 0;
+            _currentInteractable.HoldInteractEnd(this.transform);
         }
     }
 
@@ -89,6 +90,7 @@ public class InteractionSystem : MonoBehaviour
         else if (_currentInteractable != null)
         {
             _currentInteractable.LookEnd();
+            if (_currentHoldInteractTime > _holdInteractStartThreshold) _currentInteractable.HoldInteractEnd(this.transform);
             _currentInteractable = null;
             UpdateUI();
         }
